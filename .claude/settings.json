@@ -8,7 +8,15 @@
       "Bash(gh repo *)",
       "Bash(gh api *)",
       "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('\\\\n'.join\\(f['name'] for f in d\\)\\)\")",
-      "Bash(curl -s \"https://api.github.com/repos/corbt/claude-code-system-prompt/contents\")"
+      "Bash(curl -s \"https://api.github.com/repos/corbt/claude-code-system-prompt/contents\")",
+      "Bash(rg --files -g 'CLAUDE.md' -g '*conftest.py')",
+      "Bash(rg --files -g 'CLAUDE.md' -g '*runner*' -g '*agent*' -g '*hook*' -g '*middleware*' -g 'pyproject.toml' -g '*graph*' -g '*callback*')",
+      "WebFetch(domain:docs.langchain.com)",
+      "Bash(rg -n 'class ToolCallRequest|async def awrap_tool_call|def wrap_tool_call|async def abefore_model|class AgentMiddleware|def create_agent|middleware:' .venv/lib/python*/site-packages/langchain -g '*.py')",
+      "Bash(rg --no-ignore -n 'class ToolCallRequest|async def awrap_tool_call|def wrap_tool_call|async def abefore_model|class AgentMiddleware|def create_agent|middleware:' .venv/lib/python*/site-packages/langchain -g '*.py')",
+      "Bash(rg --files src/tokendanceai/mcp)",
+      "Bash(rg --files --hidden -g 'exception_handlers.py' -g 'routing.py' -g 'applications.py' -g 'pyproject.toml' -g 'uv.lock' -g 'pyvenv.cfg' -g '!node_modules' -g '!.git' /Users/admin/tokenDanceAI /Users/admin/Library/Caches/uv)",
+      "Bash(rg --files --hidden --no-ignore -g 'exception_handlers.py' -g 'applications.py' -g 'routing.py' -g 'pyvenv.cfg' -g '!node_modules' -g '!.git' /Users/admin/tokenDanceAI)"
     ]
   }
 }

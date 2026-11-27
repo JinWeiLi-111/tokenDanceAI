@@ -70,7 +70,7 @@ async def run_agent(
     try:
         # 4. 双通道流式：同时订阅 messages（token）和 updates（完整消息）
         async for mode, chunk in agent.astream(
-            input=inputs, stream_mode=["messages", "updates"]
+            input={"messages": inputs}, stream_mode=["messages", "updates"]
         ):
             if mode == "messages":
                 # messages 模式: chunk = (message_chunk, metadata)
@@ -78,10 +78,11 @@ async def run_agent(
                 # 只转发 LLM(agent 节点)的文本增量，过滤掉空 chunk 和非 agent 节点
                 if (
                     isinstance(msg_chunk, AIMessage)
-                    and metadata.get("langgraph_node") == "agent"
+                    # create_agent 的 LLM 节点叫 "model"，不叫 "agent"
+                    and metadata.get("langgraph_node") == "model"
                     and getattr(msg_chunk, "content", "")
                 ):
-                    yield _sse_token(json.dumps(msg_chunk.content))
+                    yield _sse_token(msg_chunk.content)  # pyright: ignore[reportArgumentType]
 
             elif mode == "updates":
                 # updates 模式: chunk = {node_name: {"messages": [完整消息, ...]}}
@@ -92,7 +93,7 @@ async def run_agent(
                 )  # 一般只返回一个完整的 {"messages" : [...]}
                 for msg in payload.get("messages", []):
                     new_messages.append(msg)
-                    if node == "agent" and isinstance(msg, AIMessage):
+                    if node == "model" and isinstance(msg, AIMessage):
                         for tc in msg.tool_calls or []:
                             yield _sse_tool_call(tc)
                     elif node == "tools" and isinstance(msg, ToolMessage):

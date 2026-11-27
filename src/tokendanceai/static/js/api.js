@@ -143,7 +143,7 @@ export function upsertAccount(payload) {
  * 发起 agent run。返回原始 Response，交给 sse.streamSSE 解析。
  * 不走 request()，因为我们要拿到流而不是 JSON。
  */
-export async function agentRun({ message, session_id, autopoilt }) {
+export async function agentRun({ message, session_id, autopoilt, signal }) {
   const token = getToken();
   const res = await fetch("/api/agent/run", {
     method: "POST",
@@ -153,6 +153,7 @@ export async function agentRun({ message, session_id, autopoilt }) {
       ...(token ? { "Authorization": `Bearer ${token}` } : {}),
     },
     body: JSON.stringify({ message, session_id, autopoilt }),
+    signal,
   });
   if (res.status === 401) {
     clearToken();

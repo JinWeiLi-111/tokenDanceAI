@@ -1,7 +1,7 @@
 [project]
 name = "tokendanceai"
 version = "0.1.0"
-description = "Add your description here"
+description = "TokenDance personal agent helper"
 readme = "README.md"
 authors = [
     { name = "xiongkang", email = "xkang744@gmail.com" }

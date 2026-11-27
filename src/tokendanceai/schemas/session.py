@@ -8,7 +8,7 @@ class SessionPublic(BaseModel):
     id: int
     user_id: int
     title: str
-    create_at: datetime
+    created_at: datetime
     update_at: datetime
 
 

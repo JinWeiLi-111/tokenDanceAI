@@ -44,7 +44,16 @@ async def upsert_account(
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
     encrypt_api_key = encrypt(data.api_key)
-    llm_config: UserLLMConfig | None = current_user.llm_config
+
+    llm_config = (
+        (
+            await db.execute(
+                select(UserLLMConfig).where(UserLLMConfig.user_id == current_user.id)
+            )
+        )
+        .scalars()
+        .first()
+    )
 
     if llm_config is None:
         # 新建 LLM Config
@@ -55,13 +64,13 @@ async def upsert_account(
             model=data.model,
             encrypted_api_key=encrypt_api_key,
         )
+        db.add(llm_config)
     else:
         llm_config.provider = data.provider
         llm_config.base_url = data.base_url
         llm_config.model = data.model
         llm_config.encrypted_api_key = encrypt_api_key
 
-    db.add(llm_config)
     await db.commit()
     await db.refresh(llm_config)
 
